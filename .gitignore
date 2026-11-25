@@ -31,3 +31,6 @@ backups/media/
 *.njsproj
 *.sln
 *.sw?
+
+# İç çalışma belgesi (depo herkese açık)
+VERCEL-TASIMA-PLANI.md

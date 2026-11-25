@@ -68,7 +68,13 @@ async function getEnv() {
 
 async function fetchProjects() {
   const { url, key } = await getEnv();
-  if (!url || !key) return [];
+  // Sessizce boş dönmüyoruz: boş dönülürse log'a "5 sayfa üretildi (0 proje detayı
+  // dahil)" diye BAŞARI GÖRÜNÜMLÜ bir satır düşüyor ve 16 proje detayının paylaşım
+  // etiketlerinin hiç üretilmediği fark edilmiyordu. Hata fırlatınca aşağıdaki catch
+  // açık bir uyarı basar; build yine exit 0 ile sürer.
+  if (!url || !key) {
+    throw new Error('VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY tanımlı değil');
+  }
   const endpoint = `${url.replace(/\/$/, '')}/rest/v1/projects?select=id,title,type,area_m2,cover_url,body`;
   const res = await fetch(endpoint, {
     headers: { apikey: key, Authorization: `Bearer ${key}` },
@@ -124,8 +130,10 @@ try {
     written++;
   }
 
-  // 2b) 404 sayfası — Netlify eşleşmeyen adreslerde bunu GERÇEK 404 koduyla sunar.
-  //     SPA açılır ve içerideki NotFound sayfası çizilir; arama motoru 404 görür.
+  // 2b) 404 sayfası — barındırıcı, eşleşmeyen adreslerde bunu GERÇEK 404 koduyla
+  //     sunmalı: SPA açılır, içerideki NotFound sayfası çizilir, arama motoru 404 görür.
+  //     DİKKAT: Vercel'de `cleanUrls: true` ile kök 404.html'in davranışı resmi
+  //     dokümanda yazmıyor — /yok-boyle-sayfa, /404 ve /404.html canlıda ölçülmeli.
   let notFound = buildPage(template, {
     title: 'Sayfa bulunamadı | Çobantaş',
     description: 'Aradığınız sayfa taşınmış, adı değişmiş veya hiç var olmamış olabilir.',

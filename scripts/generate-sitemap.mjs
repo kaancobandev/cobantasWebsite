@@ -34,7 +34,12 @@ async function getEnv() {
 
 async function fetchProjects() {
   const { url, key } = await getEnv();
-  if (!url || !key) return [];
+  // Sessizce boş dönmüyoruz: boş dönülürse log'a "0 proje sayfası eklendi" diye
+  // BAŞARI GÖRÜNÜMLÜ bir satır düşüyor ve eksik sitemap fark edilmiyordu.
+  // Hata fırlatınca aşağıdaki catch açık bir uyarı basar; build yine exit 0 ile sürer.
+  if (!url || !key) {
+    throw new Error('VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY tanımlı değil');
+  }
   const endpoint = `${url.replace(/\/$/, '')}/rest/v1/projects?select=id,created_at&order=created_at.desc`;
   const res = await fetch(endpoint, {
     headers: { apikey: key, Authorization: `Bearer ${key}` },

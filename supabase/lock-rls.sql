@@ -7,7 +7,10 @@
 -- açılırsa ya da başka bir kullanıcı oluşturulursa o kişi projeleri
 -- değiştirebilir/silebilirdi. Bu betik yetkiyi yalnızca aşağıdaki e-postaya verir.
 --
--- E-POSTANI DEĞİŞTİRECEKSEN: Aşağıdaki 4 yerdeki adresi güncelle.
+-- E-POSTANI DEĞİŞTİRECEKSEN: Aşağıdaki 5 yerdeki adresi güncelle
+-- (satır 19, 20, 27, 33, 39 — biri atlanırsa o politika eski adreste kalır ve
+--  panelden foto yükleme/silme sessizce çalışmaz olur).
+-- Ayrıca supabase/contact-messages.sql içindeki adres de aynı olmalı.
 -- Okuma (herkese açık site) kuralları DEĞİŞMEZ — ziyaretçiler projeleri görmeye devam eder.
 -- ============================================================
 
