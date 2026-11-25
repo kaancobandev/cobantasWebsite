@@ -2,18 +2,11 @@ import { useState } from 'react';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { useLang } from '../context/LanguageContext';
 
-const FORM_NAME = 'iletisim';
-
-// Netlify Forms için gövdeyi url-encoded biçimde hazırla
-function encode(data) {
-  return Object.keys(data)
-    .map((k) => encodeURIComponent(k) + '=' + encodeURIComponent(data[k]))
-    .join('&');
-}
-
 // İletişim formu — hem ana sayfada hem İletişim sayfasında kullanılır.
-// Gönderim Netlify Forms üzerinden info@cobantas.com'a iletilir. Alan "name"leri
-// (index.html'deki gizli formla eşleşmeli) DEĞİŞTİRİLMEMELİDİR; yalnızca etiketler çevrilir.
+// Gönderim /api/iletisim fonksiyonuna gider; o da Supabase'e yazıp e-posta atar
+// (bkz. api/iletisim.js). Daha önce Netlify Forms kullanılıyordu, Vercel'de karşılığı
+// olmadığı için değiştirildi. Alan adları fonksiyondaki doğrulamayla eşleşmeli —
+// yalnızca etiketler çevrilir.
 export default function ContactForm() {
   const { t } = useLang();
   const [status, setStatus] = useState('idle'); // idle | submitting | success | error
@@ -26,10 +19,10 @@ export default function ContactForm() {
     e.preventDefault();
     setStatus('submitting');
     try {
-      const res = await fetch('/', {
+      const res = await fetch('/api/iletisim', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: encode({ 'form-name': FORM_NAME, 'bot-field': botField, ...form }),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ 'bot-field': botField, ...form }),
       });
       if (!res.ok) throw new Error('network');
       setStatus('success');
@@ -57,19 +50,19 @@ export default function ContactForm() {
     <div className="border border-stone-200 bg-white p-8 shadow-soft md:p-10">
       <h3 className="font-serif text-2xl text-ink-900">{t('form.title')}</h3>
       <p className="mt-2 text-sm text-ink-500">{t('form.subtitle')}</p>
-      <form
-        name={FORM_NAME}
-        method="POST"
-        data-netlify="true"
-        netlify-honeypot="bot-field"
-        onSubmit={handleSubmit}
-        className="mt-8 space-y-5"
-      >
-        {/* Netlify için gerekli gizli alanlar */}
-        <input type="hidden" name="form-name" value={FORM_NAME} />
+      {/* method="POST" bilinçli olarak YOK: Netlify Forms zamanından kalmıştı ve
+          JS yüklenmezse tarayıcı formu mevcut adrese (/iletisim) POST ederdi. */}
+      <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+        {/* Bal küpü: insanlar görmez, botlar doldurur -> sunucu tarafında ayıklanır */}
         <p className="hidden">
           <label>
-            <input name="bot-field" value={botField} onChange={(e) => setBotField(e.target.value)} />
+            <input
+              name="bot-field"
+              tabIndex={-1}
+              autoComplete="off"
+              value={botField}
+              onChange={(e) => setBotField(e.target.value)}
+            />
           </label>
         </p>
 

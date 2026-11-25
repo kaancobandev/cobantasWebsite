@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Plus, Pencil, Trash2, LogOut, ExternalLink, Building2 } from 'lucide-react';
+import { Plus, Pencil, Trash2, LogOut, ExternalLink, Building2, Inbox, LayoutList } from 'lucide-react';
 import { supabase, MEDIA_BUCKET } from '../../lib/supabase';
 import { useAuth } from '../../context/AuthContext';
 import ProjectForm from './ProjectForm';
+import Messages from './Messages';
 
 // Supabase public URL -> storage içindeki dosya yolu.
 // public/ klasöründen gelen sabit görseller (ör. "/pinnacle.jpg") null döner;
@@ -23,6 +24,8 @@ export default function Dashboard() {
   const [mode, setMode] = useState('list'); // 'list' | 'create' | 'edit'
   const [editing, setEditing] = useState(null);
   const [error, setError] = useState('');
+  const [tab, setTab] = useState('projects'); // 'projects' | 'messages'
+  const [unread, setUnread] = useState(0);
 
   const fetchProjects = useCallback(async () => {
     setLoading(true);
@@ -36,6 +39,19 @@ export default function Dashboard() {
   }, []);
 
   useEffect(() => { fetchProjects(); }, [fetchProjects]);
+
+  // Okunmamış mesaj sayacı — "Mesajlar" sekmesine girmeden de rozet görünsün diye
+  // açılışta bir kez sayılır. Sekme açıkken Messages kendi sayısını bildirir.
+  // Tablo henüz oluşturulmadıysa hata yutulur, rozet 0 kalır.
+  const fetchUnread = useCallback(async () => {
+    const { count, error: err } = await supabase
+      .from('contact_messages')
+      .select('id', { count: 'exact', head: true })
+      .eq('is_read', false);
+    if (!err) setUnread(count || 0);
+  }, []);
+
+  useEffect(() => { fetchUnread(); }, [fetchUnread]);
 
   async function handleDelete(p) {
     if (!window.confirm(`"${p.title}" projesini silmek istediğinize emin misiniz?`)) return;
@@ -84,8 +100,39 @@ export default function Dashboard() {
         </div>
       </header>
 
+      {/* Sekmeler */}
+      <nav className="border-b border-stone-200 bg-white">
+        <div className="mx-auto flex max-w-6xl gap-1 px-6">
+          {[
+            { key: 'projects', label: 'Projeler', Icon: LayoutList, badge: 0 },
+            { key: 'messages', label: 'Gelen Mesajlar', Icon: Inbox, badge: unread },
+          ].map((item) => (
+            <button
+              key={item.key}
+              onClick={() => { setTab(item.key); setMode('list'); setEditing(null); }}
+              aria-current={tab === item.key ? 'page' : undefined}
+              className={`-mb-px flex items-center gap-2 border-b-2 px-4 py-4 text-xs font-semibold uppercase tracking-[0.16em] transition-colors ${
+                tab === item.key
+                  ? 'border-bronze-600 text-bronze-700'
+                  : 'border-transparent text-ink-500 hover:text-ink-800'
+              }`}
+            >
+              <item.Icon className="h-4 w-4" />
+              {item.label}
+              {item.badge > 0 && (
+                <span className="grid h-5 min-w-5 place-items-center rounded-full bg-bronze-600 px-1.5 text-[0.65rem] text-white">
+                  {item.badge}
+                </span>
+              )}
+            </button>
+          ))}
+        </div>
+      </nav>
+
       <main className="mx-auto max-w-6xl px-6 py-10">
-        {mode === 'list' && (
+        {tab === 'messages' && <Messages onUnreadChange={setUnread} />}
+
+        {tab === 'projects' && mode === 'list' && (
           <>
             <div className="mb-8 flex items-center justify-between">
               <div>
@@ -146,7 +193,7 @@ export default function Dashboard() {
           </>
         )}
 
-        {(mode === 'create' || mode === 'edit') && (
+        {tab === 'projects' && (mode === 'create' || mode === 'edit') && (
           <ProjectForm
             project={mode === 'edit' ? editing : null}
             onSaved={handleSaved}
