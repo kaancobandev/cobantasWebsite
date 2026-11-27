@@ -159,9 +159,20 @@ const tr = {
   form: {
     title: 'Talep gönderin', subtitle: 'Formu doldurun, ekibimiz sizinle iletişime geçsin.',
     ad: 'Ad', soyad: 'Soyad', email: 'E-Posta', telefon: 'Telefon', aciklama: 'Açıklama',
+    onayPre: 'Formu göndererek', onayMid: 've', onayPost: 'metinlerini okuduğumu ve kişisel verilerimin bu kapsamda işlenmesini kabul ediyorum.',
     submit: 'Talep Gönder', submitting: 'Gönderiliyor…',
     successTitle: 'Talebiniz alındı', successBody: 'En kısa sürede sizinle iletişime geçeceğiz. Bize ulaştığınız için teşekkür ederiz.',
     error: 'Gönderilirken bir sorun oluştu. Lütfen tekrar deneyin veya doğrudan info@cobantas.com adresine yazın.',
+  },
+
+  legal: {
+    eyebrow: 'Yasal',
+    kvkkTitle: 'KVKK Aydınlatma Metni',
+    kvkkIntro: 'Kişisel verilerinizi hangi amaçla işlediğimizi, kimlerle paylaştığımızı ve haklarınızı açıklar.',
+    gizlilikTitle: 'Gizlilik ve Çerez Politikası',
+    gizlilikIntro: 'Bu sitede çerez kullanılmıyor ve hiçbir izleme aracı yok. Ayrıntısı aşağıda.',
+    updated: 'Son güncelleme:',
+    trOnly: 'This notice is published in Turkish only, as it is the legally operative version under Turkish data protection law (KVKK). For questions in English, please write to info@cobantas.com.',
   },
 
   footer: {
@@ -323,9 +334,20 @@ const en = {
   form: {
     title: 'Send a request', subtitle: 'Fill out the form and our team will get in touch with you.',
     ad: 'First Name', soyad: 'Last Name', email: 'Email', telefon: 'Phone', aciklama: 'Message',
+    onayPre: 'By submitting this form I confirm that I have read the', onayMid: 'and', onayPost: 'and consent to my personal data being processed accordingly.',
     submit: 'Send Request', submitting: 'Sending…',
     successTitle: 'Your request has been received', successBody: 'We will get in touch with you as soon as possible. Thank you for reaching out.',
     error: 'Something went wrong while sending. Please try again or email us directly at info@cobantas.com.',
+  },
+
+  legal: {
+    eyebrow: 'Legal',
+    kvkkTitle: 'Data Protection Notice (KVKK)',
+    kvkkIntro: 'Explains what personal data we process, who we share it with, and your rights.',
+    gizlilikTitle: 'Privacy and Cookie Policy',
+    gizlilikIntro: 'This site uses no cookies and no tracking tools. Details below.',
+    updated: 'Last updated:',
+    trOnly: 'This notice is published in Turkish only, as it is the legally operative version under Turkish data protection law (KVKK). For questions in English, please write to info@cobantas.com.',
   },
 
   footer: {

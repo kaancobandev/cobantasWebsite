@@ -13,6 +13,8 @@
     { "source": "/projeler", "destination": "/" },
     { "source": "/projeler/:id", "destination": "/" },
     { "source": "/iletisim", "destination": "/" },
+    { "source": "/kvkk", "destination": "/" },
+    { "source": "/gizlilik", "destination": "/" },
     { "source": "/admin", "destination": "/" },
     { "source": "/admin/:path*", "destination": "/" }
   ],

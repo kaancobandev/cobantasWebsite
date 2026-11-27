@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { useLang } from '../context/LanguageContext';
 
@@ -12,6 +13,8 @@ export default function ContactForm() {
   const [status, setStatus] = useState('idle'); // idle | submitting | success | error
   const [form, setForm] = useState({ ad: '', soyad: '', email: '', telefon: '', aciklama: '' });
   const [botField, setBotField] = useState('');
+  // KVKK açık rızası. Sunucuya gönderilmiyor; tarayıcıda gönderimi engelleyen bir kapı.
+  const [onay, setOnay] = useState(false);
 
   const onChange = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
 
@@ -89,13 +92,40 @@ export default function ContactForm() {
           <textarea id="cf-aciklama" name="aciklama" rows="4" value={form.aciklama} onChange={onChange} required className={field} />
         </div>
 
+        {/* KVKK açık rıza kutusu — işaretlenmeden gönderim yapılamaz.
+            Dokunma hedefi WCAG 2.2 SC 2.5.8 gereği 24x24 px'ten küçük olmamalı:
+            kutu görsel olarak 16px kalıyor, p-1 ile tıklanabilir alan 24px'e çıkıyor. */}
+        <div className="flex items-start gap-2">
+          <input
+            id="cf-onay"
+            type="checkbox"
+            name="onay"
+            required
+            checked={onay}
+            onChange={(e) => setOnay(e.target.checked)}
+            className="mt-0.5 h-4 w-4 flex-shrink-0 border-box p-1 accent-bronze-600"
+            style={{ minWidth: 24, minHeight: 24 }}
+          />
+          <label htmlFor="cf-onay" className="text-sm leading-relaxed text-ink-600">
+            {t('form.onayPre')}{' '}
+            <Link to="/kvkk" className="text-bronze-700 underline transition-colors hover:text-bronze-800">
+              {t('legal.kvkkTitle')}
+            </Link>{' '}
+            {t('form.onayMid')}{' '}
+            <Link to="/gizlilik" className="text-bronze-700 underline transition-colors hover:text-bronze-800">
+              {t('legal.gizlilikTitle')}
+            </Link>{' '}
+            {t('form.onayPost')}
+          </label>
+        </div>
+
         {status === 'error' && (
           <p className="border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{t('form.error')}</p>
         )}
 
         <button
           type="submit"
-          disabled={status === 'submitting'}
+          disabled={status === 'submitting' || !onay}
           className="group flex w-full items-center justify-center gap-3 bg-bronze-600 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-bronze-700 disabled:opacity-60"
         >
           {status === 'submitting' ? t('form.submitting') : t('form.submit')}

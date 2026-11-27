@@ -7,15 +7,18 @@ function getPath(obj, path) {
   return path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), obj);
 }
 
+// Varsayılan TR. Daha önce "tarayıcı dili tr değilse en" idi; Googlebot en-US ile
+// taradığı için siteyi İngilizce çiziyordu — oysa sunucudan gelen başlık, açıklama,
+// OG etiketleri ve JSON-LD Türkçe. Üretilen HTML'lerin gövdesi boş (<div id="root">)
+// olduğu için indekslenen metnin tamamı render'dan geliyor, yani uyumsuzluk doğrudan
+// arama sonuçlarına yansıyordu. EN artık yalnızca ziyaretçinin LangToggle ile yaptığı
+// bilinçli seçim; o seçim localStorage'da kalır.
 function initialLang() {
   try {
     const saved = localStorage.getItem('lang');
     if (saved === 'tr' || saved === 'en') return saved;
-    const nav = (navigator.language || '').toLowerCase();
-    return nav.startsWith('tr') ? 'tr' : 'en';
-  } catch {
-    return 'tr';
-  }
+  } catch { /* localStorage kapalıysa sorun değil */ }
+  return 'tr';
 }
 
 export function LanguageProvider({ children }) {

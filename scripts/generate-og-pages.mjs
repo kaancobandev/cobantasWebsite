@@ -110,6 +110,24 @@ const STATIC_PAGES = [
       'Çobantaş Gayrimenkul İnşaat iletişim bilgileri, konum ve teklif formu. Küçükçekmece / İstanbul.',
     image: `${SITE}/pinnacle.jpg`,
   },
+  // Hukuki metinler. Ön-render ediliyorlar ki doğru canonical ile sunulsunlar ve
+  // rewrite yedeğine düşmesinler; sitemap'e EKLENMİYORLAR (SEO hedefi değiller).
+  {
+    file: 'kvkk.html',
+    url: `${SITE}/kvkk`,
+    title: `KVKK Aydınlatma Metni | ${BRAND}`,
+    description:
+      'Çobantaş Gayrimenkul İnşaat kişisel verilerin korunması aydınlatma metni: işlenen veriler, amaçlar, aktarım ve KVKK m.11 hakları.',
+    image: `${SITE}/pinnacle.jpg`,
+  },
+  {
+    file: 'gizlilik.html',
+    url: `${SITE}/gizlilik`,
+    title: `Gizlilik ve Çerez Politikası | ${BRAND}`,
+    description:
+      'Bu sitede çerez ve izleme aracı kullanılmıyor. Tarayıcı depolaması, üçüncü taraf hizmetler ve iletişim formu verileri hakkında bilgi.',
+    image: `${SITE}/pinnacle.jpg`,
+  },
 ];
 
 try {

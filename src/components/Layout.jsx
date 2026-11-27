@@ -268,7 +268,12 @@ export default function Layout() {
 
           <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-center text-xs tracking-wide md:flex-row md:text-left">
             <p>&copy; {new Date().getFullYear()} Çobantaş {t('brand.subtitle')}. {t('footer.rights')}</p>
-            <a href={contactInfo.emailHref} className="transition-colors hover:text-white">{contactInfo.email}</a>
+            {/* Hukuki metinler — formda kişisel veri toplandığı için her sayfadan erişilebilir olmalı */}
+            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+              <Link to="/kvkk" className="transition-colors hover:text-white">{t('legal.kvkkTitle')}</Link>
+              <Link to="/gizlilik" className="transition-colors hover:text-white">{t('legal.gizlilikTitle')}</Link>
+              <a href={contactInfo.emailHref} className="transition-colors hover:text-white">{contactInfo.email}</a>
+            </div>
           </div>
         </div>
       </footer>

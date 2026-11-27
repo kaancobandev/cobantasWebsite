@@ -6,6 +6,8 @@ import About from './pages/About';
 import Projects from './pages/Projects';
 import ProjectDetail from './pages/ProjectDetail';
 import Contact from './pages/Contact';
+import Kvkk from './pages/Kvkk';
+import Gizlilik from './pages/Gizlilik';
 import NotFound from './pages/NotFound';
 
 // Yönetim paneli yalnızca /admin'e girilince yüklenir (public paketi şişirmesin)
@@ -20,6 +22,9 @@ export default function App() {
         <Route path="projeler" element={<Projects />} />
         <Route path="projeler/:id" element={<ProjectDetail />} />
         <Route path="iletisim" element={<Contact />} />
+        {/* Hukuki metinler — footer'dan erişilir */}
+        <Route path="kvkk" element={<Kvkk />} />
+        <Route path="gizlilik" element={<Gizlilik />} />
         {/* Bilinmeyen adresler: sessizce anasayfa yerine gerçek 404 sayfası */}
         <Route path="*" element={<NotFound />} />
       </Route>
