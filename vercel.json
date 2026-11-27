@@ -9,12 +9,12 @@
   "trailingSlash": false,
 
   "rewrites": [
-    { "source": "/hakkimizda", "destination": "/index.html" },
-    { "source": "/projeler", "destination": "/index.html" },
-    { "source": "/projeler/:id", "destination": "/index.html" },
-    { "source": "/iletisim", "destination": "/index.html" },
-    { "source": "/admin", "destination": "/index.html" },
-    { "source": "/admin/:path*", "destination": "/index.html" }
+    { "source": "/hakkimizda", "destination": "/" },
+    { "source": "/projeler", "destination": "/" },
+    { "source": "/projeler/:id", "destination": "/" },
+    { "source": "/iletisim", "destination": "/" },
+    { "source": "/admin", "destination": "/" },
+    { "source": "/admin/:path*", "destination": "/" }
   ],
 
   "headers": [
